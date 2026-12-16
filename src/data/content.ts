@@ -3,21 +3,20 @@
  * Edite os textos à vontade sem mexer nos componentes.
  */
 
-import imgAdvocacia from "../assets/projetos/advocacia.webp";
-import imgVexfo from "../assets/projetos/vexfo.webp";
-import imgSalao from "../assets/projetos/salao.webp"; // print provisório (tela de login): trocar pelo print da agenda com dados de exemplo
-
 export type IconeServico = "site" | "sistema" | "automacao" | "suporte";
 
 export type Projeto = {
   titulo: string;
   descricao: string;
   tags: string[];
-  imagem: string; // imagem importada de src/assets/ ou caminho em public/ (ex.: "/images/x.webp")
-  alt: string;
-  link?: string; // com link, o card inteiro vira clicável e abre em nova aba
-  selo?: string; // selo pequeno no canto do card, ex.: "Conceito"
-  status?: string; // só para cards SEM link: texto com ponto verde no rodapé, ex.: "Sistema em uso"
+  link: string; // o card inteiro é clicável e o botão "Ver site" abre este link em nova aba
+  /**
+   * Nome dos prints em public/projetos/ (gerados com `npm run prints`):
+   * <prints>-desktop.webp, <prints>-desktop-720.webp e <prints>-celular.webp
+   */
+  prints: string;
+  alt: string; // descreve o site mostrado no print
+  selo?: string; // selo discreto no canto da imagem, ex.: "Proposta"
 };
 
 // ---------------------------------------------------------------------------
@@ -144,44 +143,42 @@ export const comoFunciona = {
 };
 
 // ---------------------------------------------------------------------------
-// Projetos  →  prints em src/assets/projetos/ (1280x800, .webp), importados no topo deste arquivo
+// Projetos  →  prints em public/projetos/ (atualize com `npm run prints`;
+//              os sites ficam listados em scripts/prints-projetos.mjs)
 // ---------------------------------------------------------------------------
 export const projetos: { rotulo: string; titulo: string; subtitulo: string; itens: Projeto[] } = {
   rotulo: "// projetos",
   titulo: "Projetos",
   subtitulo:
-    "Projetos reais e conceitos que mostram como a tecnologia pode trazer mais clientes e organizar o dia a dia de um negócio.",
+    "Sites feitos pela Kode Tech, pensados para levar o visitante direto ao WhatsApp. Toque em um projeto para ver o site no ar.",
   itens: [
     {
-      titulo: "Site para provedor de internet: VEXFO Fibra",
+      titulo: "Vexfo Fibra",
       descricao:
-        "Site para provedor de internet no Maranhão, com apresentação dos planos, destaque para instalação grátis e contato direto para contratação.",
-      tags: ["Site", "Provedor de internet", "Projeto real"],
-      imagem: imgVexfo,
-      alt: "Site do provedor de internet VEXFO Fibra",
-      link: "https://vexfofibra.netlify.app/",
-      selo: "Projeto real",
+        "Site de um provedor de internet 100% fibra óptica no Araçagy, em São Luís, com planos de 500 Mega a 1 Giga, grade de canais inclusa, consulta de cobertura por bairro e assinatura direto pelo WhatsApp.",
+      tags: ["Site institucional", "Provedor de internet", "WhatsApp"],
+      link: "https://vexfo.com.br/",
+      prints: "vexfo",
+      alt: "Tela inicial do site da Vexfo Fibra: internet 100% fibra óptica, com planos de 500 Mega a 1 Giga",
     },
     {
-      titulo: "Sistema de agendamento para salão de beleza",
+      titulo: "Evelle Beatriz Estética",
       descricao:
-        "Sistema de agenda online para salão, com marcação de horários e organização dos atendimentos do dia. Feito sob medida para a rotina do salão.",
-      tags: ["Sistema", "Agendamento", "Projeto real"],
-      imagem: imgSalao,
-      alt: "Tela do sistema de agendamento do salão",
-      // sem link de propósito: o sistema tem dados de clientes reais
-      selo: "Projeto real",
-      status: "Sistema em uso",
+        "Site de uma clínica de estética com os procedimentos faciais e corporais e seus valores, um guia que sugere o procedimento pelo que a cliente quer cuidar, pedido de agendamento montado no site e enviado pelo WhatsApp e orientações de cuidados antes e depois.",
+      tags: ["Landing page", "Estética", "Agendamento"],
+      link: "https://evellebeatriz-estetica.netlify.app/",
+      prints: "evelle-beatriz",
+      alt: "Tela inicial do site da Evelle Beatriz Estética & Bem-estar, com botões para agendar e ver procedimentos e valores",
     },
     {
-      titulo: "Projeto conceito: landing page para advocacia criminal",
+      titulo: "Priscilla Martins Estética",
       descricao:
-        "Página para advogado criminalista, com áreas de atuação, perguntas frequentes e contato direto pelo WhatsApp. Rápida no celular e pensada para converter visitantes em clientes.",
-      tags: ["Landing page", "Advocacia", "WhatsApp"],
-      imagem: imgAdvocacia,
-      alt: "Landing page de advocacia criminal",
-      link: "https://advocacia-page.netlify.app/",
-      selo: "Conceito",
+        "Site de uma clínica focada em pele, corporal e capilar, com diagnóstico interativo de pele, tratamentos por área, vídeos do Instagram e pedido de avaliação com mensagem pronta no WhatsApp.",
+      tags: ["Site", "Estética", "Experiência interativa"],
+      link: "https://priscillamartinsestetica.netlify.app/",
+      prints: "priscilla-martins",
+      alt: "Tela inicial do site da Priscilla Martins Estética, com o diagnóstico interativo “Como está sua pele hoje?”",
+      selo: "Proposta",
     },
   ],
 };
